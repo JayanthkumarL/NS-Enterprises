@@ -2,11 +2,19 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import { Badge } from '../ui/Badge'
 
-export function PropertyCard({ property, variant = 'vertical', className = '' }) {
+export function PropertyCard({
+  property,
+  projectCategory = 'All',
+  variant = 'vertical',
+  className = '',
+}) {
   const cover = property.gallery[0]
   const isHorizontal = variant === 'horizontal'
   const isSpotlight = variant === 'spotlight'
-
+  const returnCategory =
+    projectCategory !== 'All' && property.categories.includes(projectCategory)
+      ? projectCategory
+      : property.categories[0] || property.category
   if (isHorizontal || isSpotlight) {
     return (
       <article
@@ -14,6 +22,7 @@ export function PropertyCard({ property, variant = 'vertical', className = '' })
       >
         <Link
           to={`/properties/${property.slug}`}
+          state={{ projectCategory: returnCategory }}
           className={`grid h-full grid-cols-1 ${
             isSpotlight ? 'lg:grid-cols-12' : 'md:grid-cols-12'
           }`}
@@ -78,7 +87,11 @@ export function PropertyCard({ property, variant = 'vertical', className = '' })
     <article
       className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors hover:border-ink-subtle/40 ${className}`}
     >
-      <Link to={`/properties/${property.slug}`} className="flex h-full flex-col">
+      <Link
+        to={`/properties/${property.slug}`}
+        state={{ projectCategory: returnCategory }}
+        className="flex h-full flex-col"
+      >
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-alt">
           <img
             src={cover.src}

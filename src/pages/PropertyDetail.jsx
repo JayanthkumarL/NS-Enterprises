@@ -1,18 +1,20 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { Calendar, CheckCircle2, ChevronRight, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Gallery } from '../components/property/Gallery'
+import { PropertyCard } from '../components/property/PropertyCard'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { FadeIn } from '../components/motion/FadeIn'
-import { getPropertyBySlug } from '../data/properties'
+import { getPropertyBySlug, properties } from '../data/properties'
 import { siteConfig } from '../data/siteConfig'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { getPropertyWhatsAppUrl } from '../utils/contact'
 import NotFound from './NotFound'
 
-export default function PropertyDetail({ onOpenEnquiry }) {
+export default function PropertyDetail({ onOpenEnquiry, onSelectCategory }) {
   const { slug } = useParams()
+  const location = useLocation()
   const property = getPropertyBySlug(slug)
 
   useDocumentMeta({
@@ -29,6 +31,18 @@ export default function PropertyDetail({ onOpenEnquiry }) {
   }
 
   const whatsappUrl = getPropertyWhatsAppUrl(property.title)
+  const requestedCategory = location.state?.projectCategory
+  const projectCategory = property.categories.includes(requestedCategory)
+    ? requestedCategory
+    : property.categories[0] || property.category
+  const categoryProjects = properties.filter((item) =>
+    item.categories.includes(projectCategory)
+  )
+  const currentProjectIndex = categoryProjects.findIndex((item) => item.slug === property.slug)
+  const nextProject =
+    categoryProjects.length > 1
+      ? categoryProjects[(currentProjectIndex + 1) % categoryProjects.length]
+      : null
 
   return (
     <article className="bg-surface pb-16 pt-8 sm:pt-12 lg:pb-24">
@@ -38,7 +52,12 @@ export default function PropertyDetail({ onOpenEnquiry }) {
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-          <Link to="/#featured-properties" className="hover:text-ink">
+          <Link
+            to="/#featured-properties"
+            state={{ filter: projectCategory }}
+            onClick={() => onSelectCategory?.(projectCategory)}
+            className="hover:text-ink"
+          >
             Projects
           </Link>
           <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -132,7 +151,7 @@ export default function PropertyDetail({ onOpenEnquiry }) {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 space-y-6">
+            <div className="space-y-6 lg:sticky lg:top-24">
               <div className="rounded-3xl border border-line bg-surface p-6 sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
                   Enquire About This Property
@@ -180,6 +199,26 @@ export default function PropertyDetail({ onOpenEnquiry }) {
             </div>
           </aside>
         </div>
+
+        {nextProject && (
+          <FadeIn className="mt-14 border-t border-line pt-10 sm:mt-16 sm:pt-12">
+            <div className="mb-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
+                Continue exploring
+              </p>
+              <h2 className="mt-2 font-serif text-2xl font-normal text-ink sm:text-3xl">
+                Next project in {projectCategory}
+              </h2>
+            </div>
+            <div className="mx-auto max-w-5xl">
+              <PropertyCard
+                property={nextProject}
+                projectCategory={projectCategory}
+                variant="horizontal"
+              />
+            </div>
+          </FadeIn>
+        )}
       </Container>
     </article>
   )

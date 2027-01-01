@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
 import Lenis from 'lenis'
 
 const HEADER_OFFSET = -96
@@ -12,6 +12,8 @@ export function usePrefersReducedMotion() {
 export function useSmoothScroll() {
   const lenisRef = useRef(null)
   const location = useLocation()
+  const navigationType = useNavigationType()
+  const previousPathRef = useRef(location.pathname)
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -26,7 +28,6 @@ export function useSmoothScroll() {
       smoothWheel: true,
       touchMultiplier: 1.1,
       wheelMultiplier: 0.9,
-      anchors: true,
       autoRaf: false,
     })
 
@@ -52,20 +53,36 @@ export function useSmoothScroll() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const returningFromProperty =
+      navigationType === 'POP' &&
+      location.pathname === '/' &&
+      previousPathRef.current.startsWith('/properties/')
+    const targetId = location.hash
+      ? location.hash.slice(1)
+      : returningFromProperty
+        ? 'featured-properties'
+        : null
+    previousPathRef.current = location.pathname
 
-    if (location.hash) {
-      const targetId = location.hash.slice(1)
-      const timer = setTimeout(() => {
+    if (targetId) {
+      let frameId = 0
+      let attempts = 0
+
+      function scrollWhenAvailable() {
         const el = document.getElementById(targetId)
-        if (!el) return
-        if (lenisRef.current && !reducedMotion) {
+        if (el && lenisRef.current && !reducedMotion) {
           lenisRef.current.scrollTo(el, { offset: HEADER_OFFSET, duration: 1.05 })
-        } else {
+        } else if (el) {
           const top = el.getBoundingClientRect().top + window.scrollY + HEADER_OFFSET
           window.scrollTo({ top, behavior: 'auto' })
+        } else if (attempts < 60) {
+          attempts += 1
+          frameId = requestAnimationFrame(scrollWhenAvailable)
         }
-      }, 90)
-      return () => clearTimeout(timer)
+      }
+
+      frameId = requestAnimationFrame(scrollWhenAvailable)
+      return () => cancelAnimationFrame(frameId)
     }
 
     if (lenisRef.current && !reducedMotion) {
@@ -74,7 +91,7 @@ export function useSmoothScroll() {
       window.scrollTo({ top: 0, behavior: 'auto' })
     }
     return undefined
-  }, [location.pathname, location.hash])
+  }, [location.pathname, location.hash, navigationType])
 }
 
 export function scrollToSection(id) {

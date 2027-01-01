@@ -37,6 +37,7 @@ export function ProjectsSection({
         <div className="mt-10 lg:mt-12">
           <BentoGrid
             items={filteredProperties}
+            projectCategory={activeCategory}
             isUnfilteredAll={isUnfilteredAll}
             onReset={onReset}
           />

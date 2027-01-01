@@ -32,7 +32,7 @@ function getBentoLayout(index, total) {
   return { span: '', variant: 'vertical' }
 }
 
-export function BentoGrid({ items, isUnfilteredAll, onReset }) {
+export function BentoGrid({ items, projectCategory, isUnfilteredAll, onReset }) {
   const reduced = useReducedMotion()
 
   if (items.length === 0) {
@@ -79,7 +79,11 @@ export function BentoGrid({ items, isUnfilteredAll, onReset }) {
               transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
               className={`h-full ${layout.span}`}
             >
-              <PropertyCard property={property} variant={layout.variant} />
+              <PropertyCard
+                property={property}
+                projectCategory={projectCategory}
+                variant={layout.variant}
+              />
             </motion.div>
           )
         })}

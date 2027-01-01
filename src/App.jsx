@@ -63,7 +63,12 @@ function AppShell() {
                 <Route path="/about" element={<About onOpenEnquiry={handleOpenEnquiry} />} />
                 <Route
                   path="/properties/:slug"
-                  element={<PropertyDetail onOpenEnquiry={handleOpenEnquiry} />}
+                  element={
+                    <PropertyDetail
+                      onOpenEnquiry={handleOpenEnquiry}
+                      onSelectCategory={setActiveCategory}
+                    />
+                  }
                 />
                 <Route path="*" element={<NotFound />} />
               </Routes>
