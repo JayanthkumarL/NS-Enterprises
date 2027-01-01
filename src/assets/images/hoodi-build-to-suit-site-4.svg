@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Hoodi Build-to-Suit Site">
+  <rect width="1600" height="1000" fill="#EBF1FF"/>
+  <g stroke="#E3E8EF" stroke-width="1.5" fill="none">
+    <line x1="0" y1="250" x2="1600" y2="250"/>
+    <line x1="0" y1="500" x2="1600" y2="500"/>
+    <line x1="0" y1="750" x2="1600" y2="750"/>
+    <line x1="400" y1="0" x2="400" y2="1000"/>
+    <line x1="800" y1="0" x2="800" y2="1000"/>
+    <line x1="1200" y1="0" x2="1200" y2="1000"/>
+  </g>
+  <rect x="224" y="180" width="1152" height="640" rx="24" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="2"/>
+  <rect x="288" y="240" width="48" height="4" rx="2" fill="#0B2545"/>
+  <text x="800" y="480" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#0B2545">Hoodi Build-to-Suit Site</text>
+  <text x="800" y="560" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#525F72">Photo 04 of 04</text>
+  <text x="800" y="720" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" letter-spacing="2" fill="#0F766E">PLACEHOLDER - REPLACE IN SRC/DATA/IMAGES.JS</text>
+</svg>

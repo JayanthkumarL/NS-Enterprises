@@ -1,0 +1,27 @@
+{
+  "name": "N.S. Enterprises",
+  "short_name": "N.S. Enterprises",
+  "description": "Promoters, Land Developers & Real Estate Partners — Hoodi, Bangalore",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B2545",
+  "icons": [
+    {
+      "src": "/ns-favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/ns-apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/ns-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
