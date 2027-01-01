@@ -40,6 +40,19 @@ The rewrite in `vercel.json` keeps direct visits and refreshes on routes such as
 
 After connecting the Git repository, Vercel can automatically create preview deployments for branches and deploy production when the configured production branch is updated.
 
+## Deploying to Netlify
+
+The repository includes `netlify.toml` with the Node.js version, Vite build command, `dist/` publish directory, and an SPA fallback for React Router.
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. In Netlify, select **Add new site → Import an existing project** and connect the repository.
+3. Keep the Base directory empty (the repository root). Netlify reads the build settings from `netlify.toml`.
+4. Deploy. Netlify runs `npm run build` and publishes `dist/`.
+
+The redirect in `netlify.toml` keeps direct visits and refreshes on routes such as `/about` and `/properties/<slug>` working. No environment variables are required by the current app. Configure any future secrets in Netlify's Environment Variables settings; never commit them.
+
+After connecting the Git repository, Netlify can automatically deploy the production branch and create deploy previews for pull requests.
+
 ## Project structure
 
 - `src/components/` — page sections and shared UI
